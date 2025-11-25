@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Clients - Gerenciador de Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Background com elementos de café -->
+    <div class="coffee-background">
+        <div class="coffee-bean bean-1"></div>
+        <div class="coffee-bean bean-2"></div>
+        <div class="coffee-bean bean-3"></div>
+        <div class="coffee-bean bean-4"></div>
+        <div class="coffee-cup"></div>
+        <div class="coffee-steam steam-1"></div>
+        <div class="coffee-steam steam-2"></div>
+        <div class="coffee-steam steam-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Cabeçalho -->
+        <div class="header">
+            <div class="logo-container">
+                <div class="coffee-icon">
+                    <i class="fas fa-mug-hot"></i>
+                </div>
+                <h1>Coffee <span>Clients</span></h1>
+            </div>
+            <p class="tagline">Gerencie seus clientes com o sabor do café! ☕</p>
+        </div>
+
+        <div class="row">
+            <!-- Formulário de Cliente -->
+            <div class="col-lg-4">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <i class="fas fa-user-plus me-2"></i>Adicionar/Editar Cliente
+                    </div>
+                    <div class="card-body">
+                        <form id="clientForm">
+                            <div class="mb-3 input-group-custom">
+                                <label for="clientName" class="form-label">Nome Completo</label>
+                                <div class="input-with-icon">
+                                    <input type="text" class="form-control" id="clientName" required>
+                                    <i class="fas fa-user input-icon"></i>
+                                </div>
+                            </div>
+                            <div class="mb-3 input-group-custom">
+                                <label for="clientEmail" class="form-label">E-mail</label>
+                                <div class="input-with-icon">
+                                    <input type="email" class="form-control" id="clientEmail" required>
+                                    <i class="fas fa-envelope input-icon"></i>
+                                </div>
+                            </div>
+                            <div class="mb-3 input-group-custom">
+                                <label for="clientBirth" class="form-label">Data de Nascimento</label>
+                                <div class="input-with-icon">
+                                    <input type="date" class="form-control" id="clientBirth" required>
+                                    <i class="fas fa-birthday-cake input-icon"></i>
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-save" id="saveButton">
+                                    <i class="fas fa-save me-2"></i>Salvar Cliente
+                                </button>
+                                <button type="button" class="btn btn-cancel d-none" id="cancelButton">
+                                    <i class="fas fa-times me-2"></i>Cancelar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Estatísticas -->
+                <div class="card stats-card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-pie me-2"></i>Estatísticas da Cafeteria
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="stats-card-item">
+                                    <div class="stats-icon clients-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h3 id="totalClients">0</h3>
+                                    <p>Clientes Cadastrados</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stats-card-item">
+                                    <div class="stats-icon age-icon">
+                                        <i class="fas fa-birthday-cake"></i>
+                                    </div>
+                                    <h3 id="avgAge">0</h3>
+                                    <p>Idade Média</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de Clientes -->
+            <div class="col-lg-8">
+                <div class="card list-card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-list me-2"></i>Lista de Clientes</span>
+                        <div class="input-group search-group">
+                            <input type="text" class="form-control" placeholder="Buscar cliente..." id="searchInput">
+                            <button class="btn btn-search" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="clientList">
+                            <!-- Lista de clientes será inserida aqui via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Integrantes -->
+        <div class="members-section">
+            <h3><i class="fas fa-user-friends me-2"></i>Nossa Equipe da Cafeteria</h3>
+            <div class="members-grid">
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="img/barista2.jpg.jpg" alt="João Silva" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="avatar-fallback">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h5>João Silva</h5>
+                    <p>Barista Chefe</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="img/barista.jpg.jpg" alt="Maria Santos" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="avatar-fallback">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h5>Maria Santos</h5>
+                    <p>Gerente</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="img/barista3.jpg.jpg" alt="Pedro Oliveira" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="avatar-fallback">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h5>Pedro Oliveira</h5>
+                    <p>Atendente</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante -->
+    <div class="floating-action" id="addClientButton">
+        <i class="fas fa-plus"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

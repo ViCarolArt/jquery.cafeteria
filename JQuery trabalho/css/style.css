@@ -1,0 +1,549 @@
+:root {
+    --primary: #D2691E; /* Laranja marrom */
+    --secondary: #8B4513; /* Marrom */
+    --accent: #FF8C00; /* Laranja mais vibrante */
+    --light: #FFF8DC; /* Branco amarelado */
+    --dark: #654321; /* Marrom escuro */
+    --cream: #F5F5DC; /* Creme */
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--light) 100%);
+    min-height: 100vh;
+    color: var(--dark);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background com elementos de café */
+.coffee-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+.coffee-bean {
+    position: absolute;
+    width: 40px;
+    height: 25px;
+    background: var(--secondary);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.bean-1 {
+    top: 10%;
+    left: 5%;
+    animation: float 8s infinite ease-in-out;
+}
+
+.bean-2 {
+    top: 20%;
+    right: 10%;
+    animation: float 10s infinite ease-in-out 1s;
+}
+
+.bean-3 {
+    bottom: 15%;
+    left: 15%;
+    animation: float 12s infinite ease-in-out 2s;
+}
+
+.bean-4 {
+    bottom: 25%;
+    right: 5%;
+    animation: float 9s infinite ease-in-out 3s;
+}
+
+.coffee-cup {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    width: 60px;
+    height: 40px;
+    background: var(--primary);
+    border-radius: 0 0 30px 30px;
+    opacity: 0.2;
+}
+
+.coffee-steam {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+}
+
+.steam-1 {
+    top: 48%;
+    left: 12%;
+    width: 8px;
+    height: 30px;
+    animation: steam 4s infinite ease-in-out;
+}
+
+.steam-2 {
+    top: 46%;
+    left: 10%;
+    width: 12px;
+    height: 40px;
+    animation: steam 5s infinite ease-in-out 1s;
+}
+
+.steam-3 {
+    top: 44%;
+    left: 8%;
+    width: 6px;
+    height: 35px;
+    animation: steam 4.5s infinite ease-in-out 2s;
+}
+
+@keyframes steam {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-20px) scale(1.1);
+        opacity: 0.3;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+    border: 2px dashed var(--primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(210, 105, 30, 0.05) 0%, transparent 70%);
+    z-index: 0;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.coffee-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    color: white;
+    font-size: 2.5rem;
+    box-shadow: 0 8px 20px rgba(210, 105, 30, 0.3);
+    animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.05);
+    }
+}
+
+.header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0;
+}
+
+.header h1 span {
+    color: var(--primary);
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: var(--secondary);
+    font-style: italic;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+    transition: var(--transition);
+    margin-bottom: 25px;
+    overflow: hidden;
+    background: white;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(139, 69, 19, 0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.form-control {
+    border-radius: 15px;
+    padding: 12px 15px;
+    border: 2px solid #e1e5ee;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(210, 105, 30, 0.25);
+}
+
+.input-group-custom {
+    margin-bottom: 20px;
+}
+
+.input-group-custom label {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.btn {
+    border-radius: 15px;
+    padding: 12px 25px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-save {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: white;
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(210, 105, 30, 0.3);
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+.btn-search {
+    background: var(--primary);
+    color: white;
+    border-radius: 0 15px 15px 0;
+}
+
+.btn-search:hover {
+    background: var(--secondary);
+}
+
+.search-group .form-control {
+    border-radius: 15px 0 0 15px;
+}
+
+.client-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 2px dashed #e1e5ee;
+    transition: var(--transition);
+    background: white;
+}
+
+.client-item:hover {
+    background-color: var(--light);
+    transform: translateX(5px);
+}
+
+.client-item:last-child {
+    border-bottom: none;
+}
+
+.client-info h5 {
+    margin-bottom: 5px;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.client-info p {
+    margin-bottom: 0;
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+.client-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.client-actions .btn {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--secondary);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    opacity: 0.5;
+}
+
+.empty-state h4 {
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.empty-state p {
+    color: var(--secondary);
+}
+
+.members-section {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+    margin-top: 40px;
+    border: 2px dashed var(--primary);
+}
+
+.members-section h3 {
+    color: var(--dark);
+    margin-bottom: 25px;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.member-card {
+    background: var(--light);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.15);
+    border-color: var(--primary);
+}
+
+.member-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    overflow: hidden;
+    border: 3px solid var(--primary);
+    position: relative;
+}
+
+.member-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-fallback {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+}
+
+.member-card h5 {
+    margin-bottom: 5px;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.member-card p {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.floating-action {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 8px 25px rgba(210, 105, 30, 0.4);
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 100;
+    border: 3px solid white;
+}
+
+.floating-action:hover {
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 12px 30px rgba(210, 105, 30, 0.6);
+}
+
+.stats-card-item {
+    padding: 15px;
+}
+
+.stats-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.clients-icon {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+.age-icon {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%);
+}
+
+.stats-card-item h3 {
+    font-size: 2.2rem;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.stats-card-item p {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .coffee-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+    
+    .client-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .client-actions {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .members-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .members-section h3 {
+        font-size: 1.8rem;
+    }
+}
